@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ============================================================
+   INIDETO WASH — design tokens
+   Brand colours preserved verbatim from the original site.
+   Typography hierarchy reworked into a disciplined scale.
+   ============================================================ */
+@theme inline {
+  /* Brand palette (unchanged) */
+  --color-ink: #0e0e0e;
+  --color-paper: #f5f2ec;
+  --color-accent: #1a472a;
+  --color-accent-light: #2d6a42;
+  --color-mist: #e8e4dc;
+  --color-water: #1d4e72;
+  --color-gold: #c9a84c;
+  --color-soft: #5a5750;
+  --color-lime: #b4f23d;
+  --color-night: #070d08;
+
+  /* Semantic status colours used across the booking flow */
+  --color-ok: #27ae60;
+  --color-warn: #e67e22;
+  --color-danger: #c0392b;
+
+  /* Type families — bound to next/font variables (see layout.tsx) */
+  --font-display: var(--font-syne), "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Reworked, disciplined type scale (a Major-Third-ish ramp) */
+  --text-overline: 0.6875rem; /* 11px */
+  --text-caption: 0.75rem; /* 12px */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-base: 0.9375rem; /* 15px */
+  --text-lg: 1.0625rem; /* 17px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 1.875rem; /* 30px */
+  --text-4xl: 2.375rem; /* 38px */
+  --text-5xl: 3.25rem; /* 52px */
+
+  --radius-card: 16px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  letter-spacing: -0.003em;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible, consistent focus ring for keyboard users (accessibility) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100000;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  padding: 10px 16px;
+  border-radius: 0 0 10px 0;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ============================================================
+   Typography hierarchy — role-based utility classes
+   Display = Syne · Body = DM Sans
+   ============================================================ */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.125rem, 5.5vw, var(--text-5xl));
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.625rem, 4vw, var(--text-3xl));
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.type-h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.type-body-lg {
+  font-size: var(--text-lg);
+  line-height: 1.65;
+}
+.type-body {
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+.type-body-sm {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+.type-caption {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--color-soft);
+}
+.type-overline {
+  font-size: var(--text-overline);
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-soft);
+}
+.type-numeric {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   Shared keyframes (ported from the original)
+   ============================================================ */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+  100% {
+    background-position: 600px 0;
+  }
+}
+@keyframes heroPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.7;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll-reveal helper (replaces the IntersectionObserver fade-up) */
+.fade-up {
+  opacity: 0;
+}
+.fade-up.is-visible {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Skeleton loaders */
+.skel {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+.skel-light {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 36, 22, 0.07) 25%,
+    rgba(10, 36, 22, 0.16) 50%,
+    rgba(10, 36, 22, 0.07) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+/* Hide scrollbars on horizontal scrollers but keep keyboard scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Leaflet container needs an explicit height; map markers use these */
+.leaflet-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

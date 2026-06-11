@@ -1,0 +1,31 @@
+{
+  "name": "inideto-next",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inideto Wash — Abuja's mobile car wash marketplace (Next.js + Tailwind)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "eslint-config-next": "^16.2.9",
+    "leaflet": "^1.9.4",
+    "next": "^16.2.9",
+    "posthog-js": "^1.205.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/leaflet": "^1.9.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.3"
+  }
+}
